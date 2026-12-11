@@ -169,4 +169,7 @@ The figures the note attributes to the papers themselves (about 2^840 and about 
 - **Success-rate statistics for semiprimes from 4,985 to 10,000.** Our rerun stopped at its time limit; that range was not rerun.
 - **Any per-machine figures for part 2.** The note names no machine, and a single reported error rate says little about a machine a thousand times larger. `error_rates.py` takes error rates only.
 - **The papers.** They are third-party documents; `SOURCES.md` says where to find them.
-- **A licence.** None has been chosen yet.
+
+## Licence
+
+MIT, see `LICENSE`. It covers the scripts and outputs in this repository. The code archive and the papers they refer to are third-party works under their own terms (see `SOURCES.md`).
