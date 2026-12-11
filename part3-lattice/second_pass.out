@@ -1,0 +1,27 @@
+== (1) later decoder, approximate: log2 copies ~ 4 log2(m+1) log2(12m)
+m|part 1 log2 N|part 5 approx|0.146 m
+16|238|124|2
+256|609|371|37
+1024|841|543|150
+2048|991|642|299
+4096|1129|748|598
+8192|1275|862|1196
+part 5 approx falls below 2^(0.146 m) at m = 5438 (printed value at 1024: 551; approx gives 543 )
+== (2) qubits in one class state, lower bound 4 r^2 d
+m=2: at least 9.73e+04 qubits = 2^16.6; copies x qubits per iteration >= 2^102
+m=16: at least 8.95e+06 qubits = 2^23.1; copies x qubits per iteration >= 2^284
+m=256: at least 4.89e+09 qubits = 2^32.2; copies x qubits per iteration >= 2^675
+m=1024: at least 1.08e+11 qubits = 2^36.6; copies x qubits per iteration >= 2^916
+== (3) family extending ML-KEM-512 (k = 5): log2 of the copy counts at the rank bound, against c*n
+log2 n|log2 rank >|log2 N (part 1 formula; copies per execution are N/2)|log2 copies (part 5 approx)|0.2 n|0.42 n|1.0 n
+8|10400|4.335e+08|4.328e+08|5.120e+01|1.075e+02|2.560e+02
+16|20800|1.732e+09|1.731e+09|1.311e+04|2.753e+04|6.554e+04
+24|31200|3.897e+09|3.894e+09|3.355e+06|7.046e+06|1.678e+07
+30|39000|6.088e+09|6.085e+09|2.147e+08|4.510e+08|1.074e+09
+32|41600|6.926e+09|6.923e+09|8.590e+08|1.804e+09|4.295e+09
+33|42900|7.366e+09|7.362e+09|1.718e+09|3.608e+09|8.590e+09
+34|44200|7.819e+09|7.815e+09|3.436e+09|7.216e+09|1.718e+10
+35|45500|8.285e+09|8.282e+09|6.872e+09|1.443e+10|3.436e+10
+36|46800|8.765e+09|8.762e+09|1.374e+10|2.886e+10|6.872e+10
+38|49400|9.766e+09|9.762e+09|5.498e+10|1.154e+11|2.749e+11
+40|52000|1.082e+10|1.082e+10|2.199e+11|4.618e+11|1.100e+12

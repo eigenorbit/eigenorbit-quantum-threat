@@ -1,0 +1,9 @@
+rows in our rerun: 4890 | matched with the archive's file: 4890 | moduli covered: 978 | largest modulus: 4985
+mean absolute difference of success rates: 0.00095
+largest absolute difference: 0.00835
+rows more than 2 standard errors apart: 2 of 4890
+rows more than 3 standard errors apart: 0 of 4890
+rows more than 4 standard errors apart: 0 of 4890
+  largest: (1527, 0.0) ours 0.6288 archive 0.6205 z 2.33
+  largest: (1527, 0.01) ours 0.6235 archive 0.616 z 2.09
+  largest: (2785, 0.1) ours 0.4253 archive 0.4325 z 1.94
