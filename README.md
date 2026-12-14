@@ -2,7 +2,7 @@
 
 [![Note](https://img.shields.io/badge/note-EigenOrbit%20Benchmarks-1f6feb.svg)](https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/?utm_source=github&utm_medium=social&utm_campaign=2026-12-quantum-threat&utm_content=readme)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 
 The scripts and run records behind the note ["Three published estimates, checked"](https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/?utm_source=github&utm_medium=social&utm_campaign=2026-12-quantum-threat&utm_content=readme) (December 2026). The note reports three checks of published results. Each part of this repository holds the scripts for one of them, the output they printed, and the commands to repeat them.
 
@@ -201,4 +201,4 @@ The figures the note attributes to the papers themselves (about 2^840 and about 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). It covers the scripts and outputs in this repository. The code archive and the papers they refer to are third-party works under their own terms (see `SOURCES.md`).
+Apache-2.0, see [LICENSE](LICENSE). It covers the scripts and outputs in this repository. The code archive and the papers they refer to are third-party works under their own terms (see `SOURCES.md`).

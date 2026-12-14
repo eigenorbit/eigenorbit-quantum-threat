@@ -6,7 +6,7 @@ authors: &authors
   - name: EigenOrbit
 repository-code: "https://github.com/eigenorbit/eigenorbit-quantum-threat"
 url: "https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/"
-license: MIT
+license: Apache-2.0
 preferred-citation:
   type: report
   title: "Three published estimates, checked"
