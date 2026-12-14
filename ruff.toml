@@ -1,0 +1,7 @@
+# The same rules as eigenkit.
+line-length = 90
+target-version = "py312"
+
+[lint]
+select = ["B", "C90", "E", "F", "W", "I"]
+ignore = ["E501"]

@@ -14,6 +14,7 @@ Two variants are printed:
   sensitivity  prefactor 0.1, threshold 0.7 % (same form, a lower threshold; our choice)
 
 Usage: python error_rates.py [error rates in percent ...]   (default: 0.1 0.2 0.5 1)"""
+
 import sys
 
 PATCHES = 1399 + 7 * 18
@@ -22,7 +23,9 @@ VARIANTS = {"published": (0.1, 1e-2), "sensitivity": (0.1, 7e-3)}
 
 
 def distance(p, pref, p_th):
-    if p >= p_th:
+    # The tolerance makes a rate typed as the threshold count as the threshold:
+    # 0.7 / 100 is 0.006999... in floating point, and the loop below would never end.
+    if p >= p_th * (1 - 1e-9):
         return None
     d = 3
     while pref * (p / p_th) ** ((d + 1) / 2) > TARGET * (1 + 1e-9):

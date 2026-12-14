@@ -1,19 +1,35 @@
-# Scripts behind "Three published estimates, checked"
+# Three published estimates, checked
 
-The scripts and run records behind the note "Three published estimates, checked" (December 2026), published at https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/. The note reports three checks of published results. Each part of this repository holds the scripts for one of them, the output they printed, and the commands to repeat them.
+[![Note](https://img.shields.io/badge/note-EigenOrbit%20Benchmarks-1f6feb.svg)](https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/?utm_source=github&utm_medium=social&utm_campaign=2026-12-quantum-threat&utm_content=readme)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+The scripts and run records behind the note ["Three published estimates, checked"](https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/?utm_source=github&utm_medium=social&utm_campaign=2026-12-quantum-threat&utm_content=readme) (December 2026). The note reports three checks of published results. Each part of this repository holds the scripts for one of them, the output they printed, and the commands to repeat them.
 
 None of this is a new attack or a new estimate. Parts 1 and 3 are reruns and arithmetic on published material. Part 2 is a rough model of ours, stated below with its limits.
 
-Sources with identifiers are in `SOURCES.md`. All commands below are run from the top folder of this repository.
+Sources with identifiers are in [`SOURCES.md`](SOURCES.md). All commands below are run from the top folder of this repository.
+
+## Contents
+
+| path | what |
+|---|---|
+| [`part1-rsa2048/`](part1-rsa2048/) | Part 1: the RSA-2048 estimate of Gidney 2025, rerun from the code published with it |
+| [`part2-error-rates/`](part2-error-rates/) | Part 2: the same layout re-sized for other physical error rates |
+| [`part3-lattice/`](part3-lattice/) | Part 3: the copy counts of a quasi-polynomial lattice algorithm, from the paper's own parameters |
+| [`SOURCES.md`](SOURCES.md) | the papers and the code archive, with identifiers and checksums |
+| [`requirements.txt`](requirements.txt) | the two packages part 1 needs |
 
 ## Requirements
 
 - Python 3.12 (the runs used 3.12.3).
-- Part 1 needs the code archive of Gidney 2025 (see below). Its modules, as used here, import `numpy` and `sympy` (`sympy` brings `mpmath`). The runs used numpy 2.5.5 and sympy 1.14.0. The archive's own `requirements.txt` lists more packages; they are used by parts of the archive that are not run here.
+- Part 1 needs the code archive of Gidney 2025 (see below). Its modules, as used here, import `numpy` and `sympy` (`sympy` brings `mpmath`); `requirements.txt` pins the versions the runs used, numpy 2.5.5 and sympy 1.14.0: `pip install -r requirements.txt`. The archive's own `requirements.txt` lists more packages; they are used by parts of the archive that are not run here.
 - Our own scripts (`compare_success.py` and everything in parts 2 and 3) use the Python standard library only. `check_logical.py` imports the archive's code.
 - `unzip` and `md5sum` for fetching the archive.
 
 The runs were made on a Linux machine with 8 cores, each job limited to 8 GB of memory.
+
+The scripts are checked with [ruff](https://docs.astral.sh/ruff/) (settings in `ruff.toml`): `ruff check . && ruff format --check .`
 
 ## Part 1: the RSA-2048 estimate of Gidney 2025 (`part1-rsa2048/`)
 
@@ -72,13 +88,13 @@ Success-rate statistics. The archive's own run uses 200,000 shots per row for se
 PYTHONPATH=gidney2025/src timeout 3h python gidney2025/src/facto/algorithm/sim/main1_sample_masked_success_rates.py \
     --mask_proportions 0 0.01 0.1 0.5 0.9 --max_shots 20_000 --max_semiprime 10000 \
     --save_resume_path my_success_rerun.csv
-python part1-rsa2048/compare_success.py my_success_rerun.csv gidney2025/src/assets/masked_success_stats.csv
+python part1-rsa2048/compare_success.py my_success_rerun.csv gidney2025/assets/masked_success_stats.csv
 ```
 
 How many rows finish in three hours depends on the machine. To repeat `compare_success.out` exactly, compare the kept file:
 
 ```
-python part1-rsa2048/compare_success.py part1-rsa2048/success_rerun_20k.csv gidney2025/src/assets/masked_success_stats.csv
+python part1-rsa2048/compare_success.py part1-rsa2048/success_rerun_20k.csv gidney2025/assets/masked_success_stats.csv
 ```
 
 ### Limits
@@ -170,6 +186,19 @@ The figures the note attributes to the papers themselves (about 2^840 and about 
 - **Any per-machine figures for part 2.** The note names no machine, and a single reported error rate says little about a machine a thousand times larger. `error_rates.py` takes error rates only.
 - **The papers.** They are third-party documents; `SOURCES.md` says where to find them.
 
-## Licence
+## Citation
 
-MIT, see `LICENSE`. It covers the scripts and outputs in this repository. The code archive and the papers they refer to are third-party works under their own terms (see `SOURCES.md`).
+```bibtex
+@misc{eigenorbit2026estimates,
+  title        = {Three published estimates, checked},
+  author       = {{EigenOrbit}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/}},
+  note         = {Scripts and run records: \url{https://github.com/eigenorbit/eigenorbit-quantum-threat}}
+}
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). It covers the scripts and outputs in this repository. The code archive and the papers they refer to are third-party works under their own terms (see `SOURCES.md`).
