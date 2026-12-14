@@ -1,3 +1,21 @@
+# Python bytecode, tool caches and virtual environments.
 __pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+
+# macOS folder metadata.
+.DS_Store
+
+# The code archive of Gidney 2025, downloaded from Zenodo (see README.md).
 gidney2025/
+
+# The 2048-bit parameter scan, 19 MB; README.md gives its size and md5.
 part1-rsa2048/cost_variations_n2048.csv
+
+# What the commands in README.md write, to diff against the kept .out files.
+/check_logical.txt
+/error_rates.txt
+/copies.txt
+/second_pass.txt
+/my_success_rerun.csv

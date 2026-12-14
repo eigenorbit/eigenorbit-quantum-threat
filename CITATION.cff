@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these scripts or their outputs, please cite the note."
+type: software
+title: "Scripts and run records of the note: Three published estimates, checked"
+authors: &authors
+  - name: EigenOrbit
+repository-code: "https://github.com/eigenorbit/eigenorbit-quantum-threat"
+url: "https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Three published estimates, checked"
+  authors: *authors
+  institution:
+    name: EigenOrbit
+  year: 2026
+  month: 12
+  url: "https://benchmarks.eigenorbit.com/quantum-threat/notes/three-published-estimates-checked/"

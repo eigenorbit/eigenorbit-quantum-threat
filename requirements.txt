@@ -1,0 +1,5 @@
+# Needed only for part 1, by the code archive of Gidney 2025 (see README.md).
+# Our own scripts use the Python standard library only.
+# The versions the runs used, with Python 3.12.3:
+numpy==2.5.5
+sympy==1.14.0
